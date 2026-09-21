@@ -1,30 +1,21 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:curie_ai/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Curie POS loads the dashboard', (tester) async {
+    await tester.pumpWidget(const CuriePosApp());
+    expect(find.text('Good morning, Aung Aung'), findsOneWidget);
+    expect(find.text("Today's sales"), findsOneWidget);
+    expect(find.text('Yangon Branch'), findsOneWidget);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('POS screen supports adding a product to the cart', (tester) async {
+    await tester.pumpWidget(const CuriePosApp());
+    await tester.tap(find.text('Point of Sale'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Classic Gold Ring'));
     await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Current sale'), findsOneWidget);
+    expect(find.text('850,000 Ks'), findsWidgets);
   });
 }
